@@ -1,15 +1,12 @@
 {
- "id": "2026-12-04-r8088-pr98-cop",
+ "id": "2026-12-04-r8088-pr99-watchdog",
  "kind": "update",
  "pc": "bms",
- "time": "2026-12-04 19:36:01",
+ "time": "2026-12-04 21:26:01",
  "requested_by": "Cliff Tsai",
- "note": "重啟本機能管網頁 8088（重裝 tools/ems_calc.py，內容不變）＋ index.html 換 PR #98 磁浮 COP 一次側修正；Cliff 2026-12-04 19:31「重啟8088並更新COP」",
+ "note": "PR #99 8088 看門狗＋取消 CTIC_Local_Live 72 小時執行上限（監控電腦 update_cmd.ps1）；Cliff 2026-12-04 21:25「好」",
  "status": "done",
  "lines": [
-  "監控電腦：index.html 已更新（6f0ed82，舊檔備份 backup\\index.html.20261204_193604）",
-  "監控電腦：tools/ems_calc.py 已更新（6f0ed82，舊檔備份 backup\\ems_calc.py.20261204_193604）",
-  "已重啟排程 CTIC_Local_Live",
-  "網站 localhost:8088 有回應 ✅"
+  "監控電腦：tools/update_cmd.ps1 已更新（96a7b68，舊檔備份 backup\\update_cmd.ps1.20261204_212602）"
  ]
 }
