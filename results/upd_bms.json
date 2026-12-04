@@ -1,12 +1,12 @@
 {
- "id": "watchdog-limit-20261204-213101",
+ "id": "2026-12-04-r8088-pr100-stale",
  "kind": "update",
  "pc": "bms",
- "time": "2026-12-04 21:31:01",
- "requested_by": "看門狗（自動）",
- "note": "CTIC_Local_Live 取消 72 小時執行上限",
+ "time": "2026-12-04 23:11:02",
+ "requested_by": "Cliff Tsai",
+ "note": "PR #100 8088 看門狗補強：需量超過 3 分鐘沒更新也自動重啟（監控電腦 update_cmd.ps1）；Cliff 2026-12-04 23:09「好」",
  "status": "done",
  "lines": [
-  "監控電腦：CTIC_Local_Live 執行時間上限 PT72H → PT0S（不限），之後不會每 3 天被關掉"
+  "監控電腦：tools/update_cmd.ps1 已更新（e74303a，舊檔備份 backup\\update_cmd.ps1.20261204_231104）"
  ]
 }
