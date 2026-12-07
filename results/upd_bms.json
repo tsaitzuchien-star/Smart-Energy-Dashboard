@@ -1,12 +1,12 @@
 {
- "id": "2026-12-04-r8088-pr100-stale",
+ "id": "2026-12-07-k32-pr101-ctwb-dry",
  "kind": "update",
  "pc": "bms",
- "time": "2026-12-04 23:11:02",
+ "time": "2026-12-07 13:51:03",
  "requested_by": "Cliff Tsai",
- "note": "PR #100 8088 看門狗補強：需量超過 3 分鐘沒更新也自動重啟（監控電腦 update_cmd.ps1）；Cliff 2026-12-04 23:09「好」",
+ "note": "PR #101 水塔濕球設定規則 DRY RUN（只記錄不寫入，CT_WB_LIVE=false）＋ct_wb 紀錄同步到雲端；Cliff 2026-12-07 13:50「好,執行」",
  "status": "done",
  "lines": [
-  "監控電腦：tools/update_cmd.ps1 已更新（e74303a，舊檔備份 backup\\update_cmd.ps1.20261204_231104）"
+  "監控電腦：tools/circuit_export.py 已更新（3789677，舊檔備份 backup\\circuit_export.py.20261207_135105）"
  ]
 }
