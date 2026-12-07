@@ -1,12 +1,13 @@
 {
- "id": "2026-12-04-k32-pr97-schp",
+ "id": "2026-12-07-k32-pr101-ctwb-dry",
  "kind": "update",
  "pc": "ac",
- "time": "2026-12-04 12:37:01",
+ "time": "2026-12-07 13:52:01",
  "requested_by": "Cliff Tsai",
- "note": "PR #97 指令信箱加入冰水二次泵轉速 kind=schp；Cliff 2026-12-04 12:32「好要加遠端指令」",
+ "note": "PR #101 水塔濕球設定規則 DRY RUN（只記錄不寫入，CT_WB_LIVE=false）＋ct_wb 紀錄同步到雲端；Cliff 2026-12-07 13:50「好,執行」",
  "status": "done",
  "lines": [
-  "空調監控主機：tools/sched_cmd.ps1 已更新（463a66c，舊檔備份 backup\\sched_cmd.ps1.20261204_123702）"
+  "空調監控主機：tools/mag_auto.ps1 已更新（3789677，舊檔備份 backup\\mag_auto.ps1.20261207_135202）",
+  "已重啟排程 CTIC_Mag_Auto"
  ]
 }
