@@ -1,12 +1,15 @@
 {
- "id": "2026-12-07-k32-pr101-ctwb-dry",
+ "id": "2026-12-08-dq1-pr102-quality-gate",
  "kind": "update",
  "pc": "bms",
- "time": "2026-12-07 13:51:03",
+ "time": "2026-12-08 18:56:03",
  "requested_by": "Cliff Tsai",
- "note": "PR #101 水塔濕球設定規則 DRY RUN（只記錄不寫入，CT_WB_LIVE=false）＋ct_wb 紀錄同步到雲端；Cliff 2026-12-07 13:50「好,執行」",
+ "note": "PR #102 LINE 日報資料品質閘門（電表凍結/跳值/分路偏差時不發節電數字）；Cliff 2026-12-08 18:50「執行」",
  "status": "done",
  "lines": [
-  "監控電腦：tools/circuit_export.py 已更新（3789677，舊檔備份 backup\\circuit_export.py.20261207_135105）"
+  "監控電腦：tools/ems_calc.py 已更新（79cdc7c，舊檔備份 backup\\ems_calc.py.20261208_185605）",
+  "監控電腦：tools/line_push.py 已更新（79cdc7c，舊檔備份 backup\\line_push.py.20261208_185605）",
+  "已重啟排程 CTIC_Local_Live",
+  "網站 localhost:8088 有回應 ✅"
  ]
 }
