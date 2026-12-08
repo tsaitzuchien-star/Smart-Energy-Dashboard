@@ -48,6 +48,55 @@ def season(d):
     return "夏月" if 516 <= md <= 1015 else "非夏月"
 
 
+# 資料品質（2026-12-08，Cliff 核准）：11/30～12/8 電表通訊中斷、讀值凍結，主機度數被算成 0、差異 −100%；
+# 12/8 恢復時一次補上 2,242 度。凍結或跳表的日子主機度數留空，備註寫明，不算差異。
+PLANT_PREFIX = "F0_B1P2_"           # 空調主機房電表（磁浮、儲冰、泵浦…）
+JUMP_KW = {"mag": 400, "bcu1": 500, "chu1": 1000, "main": 1500}   # 15 分鐘換算 kW 超過＝跳表
+JUMP_NAME = {"mag": "磁浮 CHU-2", "bcu1": "儲冰 BCU-1", "chu1": "500RT CHU-1", "main": "全園區總表"}
+
+
+def day_quality(rows, d):
+    """當天空調主機房電表是否凍結、關鍵電表是否跳表 → 問題清單（空＝正常）。"""
+    t0 = datetime(d.year, d.month, d.day)
+    t1 = t0 + timedelta(days=1)
+    day = [(t, v) for t, v in rows if t0 <= t <= t1 + timedelta(minutes=30)]
+    issues = []
+    if len(day) < 2:
+        return issues
+    first, moved, main_moved = {}, set(), False
+    for _, v in day:
+        for k, x in v.items():
+            if not k.startswith(PLANT_PREFIX) and k != TAGS["main"]:
+                continue
+            if k not in first:
+                first[k] = x
+            elif x != first[k]:
+                (moved.add(k) if k != TAGS["main"] else None)
+                main_moved = main_moved or k == TAGS["main"]
+    plant = [k for k in first if k.startswith(PLANT_PREFIX)]
+    if plant and main_moved and not moved:
+        issues.append("資料異常：空調主機房電表整天讀值不動（電表通訊中斷），主機度數暫不計")
+    elif plant:
+        # 一天中有連續 2 小時以上主機房電表全部不動、總表照跳（儲冰主機待機也會一直走，正常不會全停）
+        last_move, prev = day[0][0], day[0][1]
+        for t, v in day[1:]:
+            if any(v.get(k) != prev.get(k) for k in plant if k in v and k in prev):
+                last_move = t
+            elif v.get(TAGS["main"]) != prev.get(TAGS["main"]) and t - last_move >= timedelta(hours=2):
+                issues.append(f"資料異常：空調主機房電表 {last_move:%H:%M} 起超過 2 小時不動（電表通訊中斷），主機度數暫不計")
+                break
+            prev = v
+    for (ta, va), (tb, vb) in zip(day, day[1:]):
+        mins = (tb - ta).total_seconds() / 60
+        if mins <= 0:
+            continue
+        for key, lim in JUMP_KW.items():
+            tag = TAGS[key]
+            if tag in va and tag in vb and (vb[tag] - va[tag]) / mins * 60 > lim:
+                issues.append(f"資料異常：{JUMP_NAME[key]} 電表跳表 +{vb[tag] - va[tag]:.0f} 度（{ta:%H:%M}），主機度數暫不計")
+    return issues
+
+
 def day_kwh(rows, d):
     """當天 00:00 起第一筆到隔天 00:00 起第一筆的累積差；兩端都要在 30 分鐘內，否則 None。"""
     t0 = datetime(d.year, d.month, d.day)
@@ -107,8 +156,10 @@ def hot_rooms(text):
     return (round(statistics.mean(xs), 1), round(max(xs), 1)) if xs else ("", "")
 
 
-def build_row(d, kwh, t, auto, base, hot=("", "")):
+def build_row(d, kwh, t, auto, base, hot=("", ""), issues=()):
     seas = season(d)
+    if issues:                         # 電表凍結或跳表：主機度數不可信，留空
+        kwh = dict(kwh, mag=None, bcu1=None, chu1=None)
     mode = "自動" if auto else ("人工" if d < AUTO_START else "人工／未記錄")
     parts = [kwh.get(k) for k in ("mag", "bcu1", "chu1")]
     ac = round(sum(parts), 1) if None not in parts else None
@@ -118,7 +169,8 @@ def build_row(d, kwh, t, auto, base, hot=("", "")):
     if d.isoformat() in SPECIAL:
         diff = None
         note.append(SPECIAL[d.isoformat()])
-    if ac is None:
+    note.extend(issues)
+    if ac is None and not issues:
         note.append("主機電表資料不足")
     if ref is None:
         note.append(f"同溫人工日不足 3 天（±2 °C 只有 {n} 天）")
@@ -181,7 +233,8 @@ def main():
         texts = fetch_circuit_files(creds, [d, d + timedelta(days=1)])
         rows = sorted({t: v for text in texts for t, v in parse_wide(text)}.items())
         mt = fetch_circuit_files(creds, [d], prefix="mag_auto_")
-        new.append(build_row(d, day_kwh(rows, d), temps[d], bool(mt), base, hot_rooms(mt[0] if mt else "")))
+        new.append(build_row(d, day_kwh(rows, d), temps[d], bool(mt), base, hot_rooms(mt[0] if mt else ""),
+                             day_quality(rows, d)))
     if new:
         ws.append_rows(new, value_input_option="USER_ENTERED")
     print(f"新增 {len(new)} 列：{[r[0] for r in new]}")
