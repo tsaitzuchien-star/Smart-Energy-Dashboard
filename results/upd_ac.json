@@ -1,13 +1,13 @@
 {
- "id": "2026-12-07-k32-pr101-ctwb-dry",
+ "id": "2026-12-09-k32-pr103-ctwb-live",
  "kind": "update",
  "pc": "ac",
- "time": "2026-12-07 13:52:01",
+ "time": "2026-12-09 07:17:01",
  "requested_by": "Cliff Tsai",
- "note": "PR #101 水塔濕球設定規則 DRY RUN（只記錄不寫入，CT_WB_LIVE=false）＋ct_wb 紀錄同步到雲端；Cliff 2026-12-07 13:50「好,執行」",
+ "note": "PR #103 水塔濕球設定規則正式寫入（CT_WB_LIVE=true，只寫 CT1/2/3_PID_SP，下限 24 °C）；Cliff 2026-12-09 07:13「執行」",
  "status": "done",
  "lines": [
-  "空調監控主機：tools/mag_auto.ps1 已更新（3789677，舊檔備份 backup\\mag_auto.ps1.20261207_135202）",
+  "空調監控主機：tools/mag_auto.ps1 已更新（d256d41，舊檔備份 backup\\mag_auto.ps1.20261209_071702）",
   "已重啟排程 CTIC_Mag_Auto"
  ]
 }
