@@ -1,13 +1,13 @@
 {
- "id": "2026-12-17-k32-pr104-winter-gate",
+ "id": "2026-12-17-k32-pr110-summer-limit",
  "kind": "update",
  "pc": "ac",
- "time": "2026-12-17 14:47:01",
+ "time": "2026-12-17 16:52:01",
  "requested_by": "Cliff Tsai",
- "note": "PR #104 磁浮冬季門檻 Winter-Gate（1–3 月）；Cliff 2026-12-17 14:41「請安裝到現場空調監控主機」",
+ "note": "PR #110 夏月上班日自動勾選到 16:00＋平日每天重新寫入並啟用磁浮負載上限；Cliff 2026-12-17 16:44「合併 PR 110 並安裝」",
  "status": "done",
  "lines": [
-  "空調監控主機：tools/mag_auto.ps1 已更新（30a5563，舊檔備份 backup\\mag_auto.ps1.20261217_144702）",
+  "空調監控主機：tools/mag_auto.ps1 已更新（7c60327，舊檔備份 backup\\mag_auto.ps1.20261217_165203）",
   "已重啟排程 CTIC_Mag_Auto"
  ]
 }
