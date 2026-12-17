@@ -1,13 +1,13 @@
 {
- "id": "2026-12-16-k32-pr109-ct-stagger",
+ "id": "2026-12-17-k32-pr104-winter-gate",
  "kind": "update",
  "pc": "ac",
- "time": "2026-12-16 09:22:00",
+ "time": "2026-12-17 14:47:01",
  "requested_by": "Cliff Tsai",
- "note": "PR #109 冷卻水塔三台設定錯開（CT3 主、CT2 +1、CT1 +2 °C）；Cliff 2026-12-16 09:18「執行」",
+ "note": "PR #104 磁浮冬季門檻 Winter-Gate（1–3 月）；Cliff 2026-12-17 14:41「請安裝到現場空調監控主機」",
  "status": "done",
  "lines": [
-  "空調監控主機：tools/mag_auto.ps1 已更新（9bce857，舊檔備份 backup\\mag_auto.ps1.20261216_092202）",
+  "空調監控主機：tools/mag_auto.ps1 已更新（30a5563，舊檔備份 backup\\mag_auto.ps1.20261217_144702）",
   "已重啟排程 CTIC_Mag_Auto"
  ]
 }
