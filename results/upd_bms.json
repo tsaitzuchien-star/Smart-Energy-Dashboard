@@ -1,14 +1,13 @@
 {
- "id": "2026-12-08-dq1-pr102-quality-gate",
+ "id": "2026-12-22-k32-pr111-fan-reclose",
  "kind": "update",
  "pc": "bms",
- "time": "2026-12-08 18:56:03",
+ "time": "2026-12-22 06:56:03",
  "requested_by": "Cliff Tsai",
- "note": "PR #102 LINE 日報資料品質閘門（電表凍結/跳值/分路偏差時不發節電數字）；Cliff 2026-12-08 18:50「執行」",
+ "note": "PR #111 下班關機後風扇還在轉就再關一次＋推播（空調主機 fcu_guard.ps1、監控電腦 line_push.py）；Cliff 2026-12-22 06:47「好執行」",
  "status": "done",
  "lines": [
-  "監控電腦：tools/ems_calc.py 已更新（79cdc7c，舊檔備份 backup\\ems_calc.py.20261208_185605）",
-  "監控電腦：tools/line_push.py 已更新（79cdc7c，舊檔備份 backup\\line_push.py.20261208_185605）",
+  "監控電腦：tools/line_push.py 已更新（2f5d98b，舊檔備份 backup\\line_push.py.20261222_065604）",
   "已重啟排程 CTIC_Local_Live",
   "網站 localhost:8088 有回應 ✅"
  ]
