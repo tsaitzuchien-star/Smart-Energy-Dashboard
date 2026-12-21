@@ -1,13 +1,12 @@
 {
- "id": "2026-12-17-k32-pr110-summer-limit",
+ "id": "2026-12-22-k32-pr111-fan-reclose",
  "kind": "update",
  "pc": "ac",
- "time": "2026-12-17 16:52:01",
+ "time": "2026-12-22 06:52:00",
  "requested_by": "Cliff Tsai",
- "note": "PR #110 夏月上班日自動勾選到 16:00＋平日每天重新寫入並啟用磁浮負載上限；Cliff 2026-12-17 16:44「合併 PR 110 並安裝」",
+ "note": "PR #111 下班關機後風扇還在轉就再關一次＋推播（空調主機 fcu_guard.ps1、監控電腦 line_push.py）；Cliff 2026-12-22 06:47「好執行」",
  "status": "done",
  "lines": [
-  "空調監控主機：tools/mag_auto.ps1 已更新（7c60327，舊檔備份 backup\\mag_auto.ps1.20261217_165203）",
-  "已重啟排程 CTIC_Mag_Auto"
+  "空調監控主機：tools/fcu_guard.ps1 已更新（2f5d98b，舊檔備份 backup\\fcu_guard.ps1.20261222_065202）"
  ]
 }
