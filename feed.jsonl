@@ -263,3 +263,4 @@
 {"time": "2026-12-31 06:35:28", "kind": "line", "text": "❗ 磁浮自動控制程式超過 5 分鐘沒回應"}
 {"time": "2026-12-31 06:39:41", "kind": "line", "text": "✅ 磁浮自動控制程式恢復（06:35 起異常，已恢復）"}
 {"time": "2026-12-31 06:58:43", "kind": "result", "src": "upd_ac", "text": "🔧 程式已更新（06:57，編號 2026-12-31-k32-pr117-holiday-off）\n空調監控主機：tools/fcu_guard.ps1 已更新（dcda184，舊檔備份 backup\\fcu_guard.ps1.20261231_065702）\n說明：PR #117 國定假日比照週末關送風機（Cliff 06:32 假日也關）", "result": {"id": "2026-12-31-k32-pr117-holiday-off", "kind": "update", "pc": "ac", "time": "2026-12-31 06:57:00", "requested_by": "Cliff Tsai", "note": "PR #117 國定假日比照週末關送風機（Cliff 06:32 假日也關）", "status": "done", "lines": ["空調監控主機：tools/fcu_guard.ps1 已更新（dcda184，舊檔備份 backup\\fcu_guard.ps1.20261231_065702）"]}}
+{"time": "2026-12-31 07:04:43", "kind": "info", "text": "磁浮自動控制 07:03\n冬季門檻：今天磁浮排程先改成不勾，房間熱了才補勾\n出水 23.4°C（目標 14.0）"}
