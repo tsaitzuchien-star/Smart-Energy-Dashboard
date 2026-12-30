@@ -1,13 +1,12 @@
 {
- "id": "2026-12-30-k32-pr115-a136-read",
+ "id": "2026-12-31-k32-pr117-holiday-off",
  "kind": "update",
  "pc": "ac",
- "time": "2026-12-30 14:57:00",
+ "time": "2026-12-31 06:57:00",
  "requested_by": "Cliff Tsai",
- "note": "PR #115 空調紀錄加入 A136／A140 溫濕度（只讀；Cliff 14:52 只裝讀取）",
+ "note": "PR #117 國定假日比照週末關送風機（Cliff 06:32 假日也關）",
  "status": "done",
  "lines": [
-  "空調監控主機：tools/ac_logger.ps1 已更新（2d2d46e，舊檔備份 backup\\ac_logger.ps1.20261230_145702）",
-  "已重啟排程 CTIC_AC_Logger"
+  "空調監控主機：tools/fcu_guard.ps1 已更新（dcda184，舊檔備份 backup\\fcu_guard.ps1.20261231_065702）"
  ]
 }
