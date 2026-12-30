@@ -1,13 +1,13 @@
 {
- "id": "2026-12-22-k32-pr111-fan-reclose",
+ "id": "2026-12-30-k32-pr116-a136-alert",
  "kind": "update",
  "pc": "bms",
- "time": "2026-12-22 06:56:03",
+ "time": "2026-12-30 22:06:02",
  "requested_by": "Cliff Tsai",
- "note": "PR #111 下班關機後風扇還在轉就再關一次＋推播（空調主機 fcu_guard.ps1、監控電腦 line_push.py）；Cliff 2026-12-22 06:47「好執行」",
+ "note": "PR #116 A136 室溫達 26°C 時 LINE 提醒（只讀；Cliff 22:00 執行）",
  "status": "done",
  "lines": [
-  "監控電腦：tools/line_push.py 已更新（2f5d98b，舊檔備份 backup\\line_push.py.20261222_065604）",
+  "監控電腦：tools/line_push.py 已更新（dcca497，舊檔備份 backup\\line_push.py.20261230_220604）",
   "已重啟排程 CTIC_Local_Live",
   "網站 localhost:8088 有回應 ✅"
  ]
