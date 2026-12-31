@@ -1,12 +1,13 @@
 {
- "id": "2026-12-31-k32-pr117-holiday-off",
+ "id": "2026-12-31-k32-pr118-magauto-holiday",
  "kind": "update",
  "pc": "ac",
- "time": "2026-12-31 06:57:00",
+ "time": "2026-12-31 15:07:00",
  "requested_by": "Cliff Tsai",
- "note": "PR #117 國定假日比照週末關送風機（Cliff 06:32 假日也關）",
+ "note": "PR #118 國定假日不自動補勾磁浮（Cliff 15:05 執行）",
  "status": "done",
  "lines": [
-  "空調監控主機：tools/fcu_guard.ps1 已更新（dcda184，舊檔備份 backup\\fcu_guard.ps1.20261231_065702）"
+  "空調監控主機：tools/mag_auto.ps1 已更新（f15b23f，舊檔備份 backup\\mag_auto.ps1.20261231_150702）",
+  "已重啟排程 CTIC_Mag_Auto"
  ]
 }
