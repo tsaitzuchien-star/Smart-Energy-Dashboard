@@ -277,3 +277,4 @@
 {"time": "2026-12-31 18:07:23", "kind": "info", "text": "磁浮自動控制 18:05\n18:00 後加班空調，上限固定 40% -> 30%\n出水 16.9°C（目標 14.0）"}
 {"time": "2026-12-31 19:10:08", "kind": "line", "text": "今日摘要 12-31\n最高 15 分鐘需量 324.0 kW（15:45）\n用電至今 3,321 度\n磁浮運轉 3.5 h・82 度\n磁浮控制：自動，上限 30%"}
 {"time": "2026-12-31 22:03:21", "kind": "result", "src": "upd_ac", "text": "🔧 程式已更新（22:02，編號 2026-12-31-k32-pr119-gate-stop18）\n空調監控主機：tools/mag_auto.ps1 已更新（327c97b，舊檔備份 backup\\mag_auto.ps1.20261231_220202）\n已重啟排程 CTIC_Mag_Auto\n說明：PR #119 冬季補勾當天磁浮只開到 18:00、不再重複改寫排程（Cliff 21:58 要）", "result": {"id": "2026-12-31-k32-pr119-gate-stop18", "kind": "update", "pc": "ac", "time": "2026-12-31 22:02:00", "requested_by": "Cliff Tsai", "note": "PR #119 冬季補勾當天磁浮只開到 18:00、不再重複改寫排程（Cliff 21:58 要）", "status": "done", "lines": ["空調監控主機：tools/mag_auto.ps1 已更新（327c97b，舊檔備份 backup\\mag_auto.ps1.20261231_220202）", "已重啟排程 CTIC_Mag_Auto"]}}
+{"time": "2027-01-01 06:35:30", "kind": "line", "text": "❗ 磁浮自動控制程式超過 5 分鐘沒回應"}
