@@ -1,13 +1,13 @@
 {
- "id": "2026-12-31-k32-pr118-magauto-holiday",
+ "id": "2026-12-31-k32-pr119-gate-stop18",
  "kind": "update",
  "pc": "ac",
- "time": "2026-12-31 15:07:00",
+ "time": "2026-12-31 22:02:00",
  "requested_by": "Cliff Tsai",
- "note": "PR #118 國定假日不自動補勾磁浮（Cliff 15:05 執行）",
+ "note": "PR #119 冬季補勾當天磁浮只開到 18:00、不再重複改寫排程（Cliff 21:58 要）",
  "status": "done",
  "lines": [
-  "空調監控主機：tools/mag_auto.ps1 已更新（f15b23f，舊檔備份 backup\\mag_auto.ps1.20261231_150702）",
+  "空調監控主機：tools/mag_auto.ps1 已更新（327c97b，舊檔備份 backup\\mag_auto.ps1.20261231_220202）",
   "已重啟排程 CTIC_Mag_Auto"
  ]
 }
