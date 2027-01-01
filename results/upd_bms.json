@@ -1,13 +1,15 @@
 {
- "id": "2026-12-30-k32-pr116-a136-alert",
+ "id": "2027-01-02-k32-pr120-yoy-card",
  "kind": "update",
  "pc": "bms",
- "time": "2026-12-30 22:06:02",
+ "time": "2027-01-02 00:56:02",
  "requested_by": "Cliff Tsai",
- "note": "PR #116 A136 室溫達 26°C 時 LINE 提醒（只讀；Cliff 22:00 執行）",
+ "note": "PR #120 網站新增今年比去年同期用電（Cliff 00:46 儀表板開始要顯示）",
  "status": "done",
  "lines": [
-  "監控電腦：tools/line_push.py 已更新（dcca497，舊檔備份 backup\\line_push.py.20261230_220604）",
+  "監控電腦：tools/ems_calc.py 已更新（8ed4670，舊檔備份 backup\\ems_calc.py.20270102_005605）",
+  "監控電腦：index.html 已更新（8ed4670，舊檔備份 backup\\index.html.20270102_005605）",
+  "監控電腦：tools/local_live.py 已更新（8ed4670，舊檔備份 backup\\local_live.py.20270102_005605）",
   "已重啟排程 CTIC_Local_Live",
   "網站 localhost:8088 有回應 ✅"
  ]
